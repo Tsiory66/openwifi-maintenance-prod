@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 0%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 0%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 0%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 8%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 0 0% 100%;
+    --accent-foreground: 0 0% 0%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 100%;
+
+    --radius: 0px;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "ss02", "cv01";
+  }
+
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+}
+
+@layer utilities {
+  .text-hero {
+    @apply text-[clamp(3rem,12vw,10rem)] font-black leading-[0.85] tracking-[-0.05em];
+  }
+
+  .text-subtitle {
+    @apply text-[clamp(1.25rem,3vw,2.5rem)] font-medium leading-[1.3] tracking-[-0.02em];
+  }
+
+  .text-body {
+    @apply text-[clamp(1rem,1.5vw,1.25rem)] font-light leading-relaxed tracking-[-0.01em];
+  }
+
+  .text-small {
+    @apply text-sm sm:text-base font-light tracking-[0.1em] uppercase;
+  }
+
+  .section-spacing {
+    @apply py-32 sm:py-40 md:py-48 lg:py-56;
+  }
+
+  .container-narrow {
+    @apply max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/80 to-foreground;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative bg-foreground text-background px-10 py-5 text-base font-semibold 
+           overflow-hidden transition-all duration-500;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.02);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-background;
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .btn-primary:hover::before {
+    transform: translateY(0);
+  }
+
+  .btn-primary span {
+    @apply relative z-10 transition-colors duration-500;
+  }
+
+  .btn-primary:hover span {
+    @apply text-foreground;
+  }
+
+  .input-primary {
+    @apply bg-transparent border-b-2 border-foreground/20 px-0 py-5 text-lg font-light
+           placeholder:text-foreground/30 focus:outline-none focus:border-foreground
+           transition-all duration-500 w-full;
+  }
+
+  .input-primary:focus {
+    @apply pl-2;
+  }
+
+  .testimonial-card {
+    @apply relative border border-foreground/10 p-8 sm:p-10 md:p-12 
+           transition-all duration-700 overflow-hidden;
+    transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .testimonial-card:hover {
+    @apply border-foreground/40;
+    background-color: hsl(var(--foreground) / 0.02);
+  }
+
+  .testimonial-card::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-px;
+    background: linear-gradient(to right, transparent, hsl(var(--foreground) / 0.5), transparent);
+    transform: scaleX(0);
+    transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-origin: left;
+  }
+
+  .testimonial-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .feature-item {
+    @apply text-center space-y-6;
+  }
+
+  .number-display {
+    @apply text-[clamp(4rem,8vw,8rem)] font-black text-foreground/5 
+           transition-all duration-700 group-hover:text-foreground/15
+           leading-none;
+  }
+
+  .divider {
+    @apply w-12 h-px bg-foreground/20 mx-auto;
+  }
+
+  .divider-animated {
+    @apply w-0 h-px bg-foreground transition-all duration-1000 ease-out;
+  }
+
+  .divider-animated.visible {
+    @apply w-24;
+  }
+}
+
+/* Reveal animations */
+.reveal {
+  @apply opacity-0 translate-y-8;
+  transition: opacity 1s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal.visible {
+  @apply opacity-100 translate-y-0;
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+
+/* Stagger children */
+.stagger-children > * {
+  @apply opacity-0 translate-y-8;
+  transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.stagger-children.visible > *:nth-child(1) { transition-delay: 0.1s; }
+.stagger-children.visible > *:nth-child(2) { transition-delay: 0.2s; }
+.stagger-children.visible > *:nth-child(3) { transition-delay: 0.3s; }
+.stagger-children.visible > *:nth-child(4) { transition-delay: 0.4s; }
+.stagger-children.visible > *:nth-child(5) { transition-delay: 0.5s; }
+
+.stagger-children.visible > * {
+  @apply opacity-100 translate-y-0;
+}
+
+/* Glowing effect */
+.glow {
+  @apply relative;
+}
+
+.glow::after {
+  content: '';
+  @apply absolute -inset-px bg-gradient-to-r from-transparent via-foreground/20 to-transparent 
+         opacity-0 blur-sm transition-opacity duration-700;
+}
+
+.glow:hover::after {
+  @apply opacity-100;
+}
+
+/* Quote styling */
+.quote-mark {
+  @apply text-[6rem] leading-none font-black text-foreground/5 absolute -top-4 -left-2;
+}
+
+/* Smooth scroll snap */
+@media (min-width: 768px) {
+  .scroll-snap-container {
+    scroll-snap-type: y proximity;
+  }
+
+  .scroll-snap-section {
+    scroll-snap-align: start;
+  }
+}
+
+/* Hero text animation */
+.hero-text {
+  @apply relative;
+}
+
+.hero-text span {
+  @apply inline-block;
+}
+
+/* Underline animation */
+.animated-underline {
+  @apply relative;
+}
+
+.animated-underline::after {
+  content: '';
+  @apply absolute bottom-0 left-0 w-full h-px bg-foreground 
+         transform scale-x-0 origin-right transition-transform duration-500 ease-out;
+}
+
+.animated-underline:hover::after {
+  @apply scale-x-100 origin-left;
+}
+
+/* Pulse animation for stats */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.pulse-number {
+  animation: pulse-subtle 3s ease-in-out infinite;
+}
